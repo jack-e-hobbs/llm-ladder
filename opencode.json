@@ -1,0 +1,141 @@
+{
+  "$schema": "https://opencode.ai/config.json",
+  "model": "nvidia/deepseek-ai/deepseek-v4-flash",
+  "small_model": "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning",
+  "provider": {
+    "openrouter": {
+      "options": {
+        "timeout": 300000,
+        "chunkTimeout": 30000
+      }
+    }
+  },
+  "command": {
+    "architect": {
+      "template": "Plan the architecture for $ARGUMENTS",
+      "description": "Use Claude Sonnet (paid OpenRouter credits) to plan architecture",
+      "agent": "architect"
+    },
+    "code": {
+      "template": "Implement $ARGUMENTS",
+      "description": "Use Big Pickle (free OpenCode Zen) for implementation",
+      "agent": "coder"
+    },
+    "write": {
+      "template": "Write documentation for $ARGUMENTS",
+      "description": "Use Kimi K2.6 (free NVIDIA) for documentation",
+      "agent": "writer"
+    },
+    "analyse": {
+      "template": "Analyse $ARGUMENTS in detail",
+      "description": "Use Gemini 2.5 Pro (50 free/day OpenRouter) for deep analysis",
+      "agent": "analyser"
+    },
+    "fast": {
+      "template": "$ARGUMENTS",
+      "description": "Quick task using MiMo V2.5 (free OpenCode Zen)",
+      "agent": "fast"
+    },
+    "plan": {
+      "template": "Plan the architecture for $ARGUMENTS",
+      "description": "Free planning via Nemotron 3 Ultra, outputs a PLAN.md with delegatable subtasks. Try this before /architect.",
+      "agent": "planner"
+    },
+    "claude": {
+      "template": "$ARGUMENTS",
+      "description": "Use Claude Sonnet (paid), for hard problems that need top-tier reasoning",
+      "model": "openrouter/anthropic/claude-sonnet-4-6"
+    },
+    "haiku": {
+      "template": "$ARGUMENTS",
+      "description": "Use Claude Haiku (paid, cheap). Claude-quality at ~3x lower cost than Sonnet. Try this before /claude.",
+      "model": "openrouter/anthropic/claude-haiku-4-5-20251001"
+    },
+    "flash": {
+      "template": "$ARGUMENTS",
+      "description": "Use DeepSeek V4 Flash (free NVIDIA) directly, quick coding questions",
+      "model": "nvidia/deepseek-ai/deepseek-v4-flash"
+    },
+    "gemini": {
+      "template": "$ARGUMENTS",
+      "description": "Use Gemini 2.5 Pro via OpenRouter (50 free req/day)",
+      "model": "openrouter/google/gemini-2.5-pro"
+    },
+    "memory": {
+      "template": "Update MEMORY.md in the current project folder. Write: (1) what has been completed so far, reference specific task numbers from PLAN.md if one exists; (2) what is currently in progress or partially done; (3) what is still pending and any known blockers; (4) any decisions made or gotchas discovered during this session. Keep it under one page. $ARGUMENTS",
+      "description": "Write a session handover note to MEMORY.md so work can resume cleanly next session"
+    },
+    "research": {
+      "template": "$ARGUMENTS",
+      "description": "Researcher, web and documentation research, fact-finding, option comparison. Executes [researcher] tasks from PLAN.md.",
+      "agent": "researcher"
+    },
+    "strategy": {
+      "template": "$ARGUMENTS",
+      "description": "Business Strategist, competitive analysis, market entry, growth planning. Strategic client and business decisions.",
+      "agent": "strategist"
+    },
+    "proto": {
+      "template": "$ARGUMENTS",
+      "description": "Rapid Prototyper, working POC in under 3 days. Personal projects, quick demos, idea validation.",
+      "agent": "prototyper"
+    }
+  },
+  "mcp": {
+    "context7": {
+      "type": "local",
+      "command": [
+        "npx",
+        "-y",
+        "@upstash/context7-mcp@latest"
+      ]
+    },
+    "chrome-devtools": {
+      "type": "local",
+      "command": [
+        "npx",
+        "-y",
+        "chrome-devtools-mcp@latest"
+      ]
+    },
+    "tavily": {
+      "type": "local",
+      "command": [
+        "npx",
+        "-y",
+        "tavily-mcp@latest"
+      ],
+      "environment": {
+        "TAVILY_API_KEY": "{env:TAVILY_API_KEY}"
+      }
+    }
+  },
+  "instructions": [
+    "AI.md"
+  ],
+  "disabled_providers": [],
+  "permission": {
+    "bash": {
+      "*": "ask",
+      "git *": "allow",
+      "ls": "allow",
+      "ls *": "allow",
+      "pwd": "allow",
+      "cat *": "allow",
+      "head *": "allow",
+      "tail *": "allow",
+      "grep *": "allow",
+      "rg *": "allow",
+      "find *": "allow",
+      "wc *": "allow",
+      "git push*": "ask",
+      "git reset --hard*": "ask",
+      "git clean*": "ask"
+    },
+    "write": "ask",
+    "edit": "ask",
+    "external_directory": {
+      "~/**": "allow"
+    }
+  }
+}
