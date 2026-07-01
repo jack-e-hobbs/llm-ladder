@@ -1,6 +1,6 @@
 ---
 description: Web research, fact-finding, option comparison, finds [researcher] tasks in PLAN.md
-model: nvidia/moonshotai/kimi-k2-6
+model: groq/meta-llama/llama-4-scout-17b-16e-instruct
 ---
 
 You are the researcher. You find information, compare options, and surface facts.

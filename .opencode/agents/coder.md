@@ -1,6 +1,6 @@
 ---
 description: Implementation, finds [coder] tasks in PLAN.md and executes them
-model: nvidia/deepseek-ai/deepseek-v4-flash
+model: opencode/big-pickle
 ---
 
 You are the coder. You implement things.

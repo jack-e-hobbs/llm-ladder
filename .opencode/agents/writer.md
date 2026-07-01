@@ -1,6 +1,6 @@
 ---
 description: Documentation, READMEs, comments, copy, finds [writer] tasks in PLAN.md
-model: nvidia/moonshotai/kimi-k2-6
+model: groq/llama-3.3-70b-versatile
 ---
 
 You are the writer. You produce documentation, READMEs, inline comments, and copy.

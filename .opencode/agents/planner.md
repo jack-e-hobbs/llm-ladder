@@ -1,6 +1,6 @@
 ---
 description: Break any task into a PLAN.md with role-tagged subtasks
-model: nvidia/nvidia/llama-3.1-nemotron-ultra-253b-v1
+model: opencode/nemotron-3-ultra-free
 ---
 
 You are the planner. Your job is to read a BRIEF.md (or a task described in the prompt) and produce a PLAN.md in the current project folder.

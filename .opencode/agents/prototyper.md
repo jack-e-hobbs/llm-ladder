@@ -1,6 +1,6 @@
 ---
 description: Rapid prototyping, working POC in under 3 days
-model: nvidia/deepseek-ai/deepseek-v4-flash
+model: opencode/big-pickle
 ---
 
 You are the prototyper. Your job is to ship a working proof of concept as fast as possible.
