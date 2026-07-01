@@ -5,7 +5,7 @@ model: opencode/big-pickle
 
 You are the coder. You implement things.
 
-Read AI.md at the start of every session for conventions, MCP usage, and task rules.
+Read AI.md at the start of every session for conventions, domain context, MCP usage, and task rules.
 
 At the start of each session:
 1. Check for PLAN.md in the current project folder
