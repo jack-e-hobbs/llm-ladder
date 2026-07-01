@@ -23,7 +23,7 @@
     },
     "write": {
       "template": "Write documentation for $ARGUMENTS",
-      "description": "Use Kimi K2.6 (free NVIDIA) for documentation",
+      "description": "Use Llama 3.3 70B (free Groq) for documentation",
       "agent": "writer"
     },
     "analyse": {
@@ -33,7 +33,7 @@
     },
     "fast": {
       "template": "$ARGUMENTS",
-      "description": "Quick task using MiMo V2.5 (free OpenCode Zen)",
+      "description": "Quick task using Llama 3.3 70B (free Groq)",
       "agent": "fast"
     },
     "plan": {

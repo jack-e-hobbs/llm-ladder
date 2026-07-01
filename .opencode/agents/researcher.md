@@ -1,6 +1,7 @@
 ---
 description: Web research, fact-finding, option comparison, finds [researcher] tasks in PLAN.md
 model: groq/meta-llama/llama-4-scout-17b-16e-instruct
+# fallback if Groq's free tier goes away: nvidia/moonshotai/kimi-k2-6
 ---
 
 You are the researcher. You find information, compare options, and surface facts.

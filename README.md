@@ -44,10 +44,11 @@ The underlying workflow. BRIEF → PLAN → Delegate, is identical in both setup
 |-------|------|------|
 | Shell | OpenCode (VS Code extension) | Free |
 | Free models | NVIDIA API (DeepSeek, Kimi K2.6, Nemotron, MiMo) | Free |
+| Fast models | Groq (Llama 3.3 70B, Llama 4 Scout) | Free |
 | Review model | OpenRouter → Gemini 2.5 Pro | 50 req/day free |
 | Claude | OpenRouter → Claude Haiku / Sonnet | Pay per use (Setup A) |
 
-NVIDIA's free tier gives you 100+ models with generous rate limits. You'll use it for implementation, documentation, and research, the high-volume work. OpenRouter gives you access to Claude by the token and Gemini's free daily quota.
+NVIDIA's free tier gives you 100+ models with generous rate limits. You'll use it for implementation, documentation, and research, the high-volume work. Groq's LPU hardware backs `/fast`, `/research`, and `/write` for speed, with an NVIDIA model commented into each agent file as a fallback if that free tier ever disappears. OpenRouter gives you access to Claude by the token and Gemini's free daily quota.
 
 ---
 
@@ -59,9 +60,9 @@ Stop at the first rung that's good enough:
 |---------|-------|------|---------|
 | `/plan` | Nemotron 3 Ultra (OpenCode Zen) | Free | Break any task into a delegatable PLAN.md |
 | `/code` | Big Pickle (OpenCode Zen) | Free | Implementation: strong, complete code |
-| `/write` | Kimi K2.6 (NVIDIA) | Free | Documentation, READMEs, comments |
-| `/research` | Kimi K2.6 (NVIDIA) | Free | Web research, option comparison |
-| `/fast` | MiMo V2.5 (OpenCode Zen) | Free | Quick lookups, factual questions |
+| `/write` | Llama 3.3 70B (Groq) | Free | Documentation, READMEs, comments |
+| `/research` | Llama 4 Scout (Groq) | Free | Web research, option comparison |
+| `/fast` | Llama 3.3 70B (Groq) | Free | Quick lookups, factual questions |
 | `/flash` | DeepSeek V4 Flash (NVIDIA) | Free | Fast coding fallback |
 | `/analyse` | Gemini 2.5 Pro (OpenRouter) | 50/day free | Code review, large codebase analysis |
 | `/haiku` | Claude Haiku (OpenRouter) | Paid (cheap) | Claude quality for simpler paid tasks |
@@ -122,13 +123,21 @@ Go to [build.nvidia.com](https://build.nvidia.com), sign up, and grab a free API
 
 In OpenCode: `/connect` → NVIDIA → paste your key.
 
-### 3. Get an OpenRouter key
+### 3. Get a free Groq API key
+
+Go to [console.groq.com](https://console.groq.com), sign up, and grab a free API key. Groq's LPU hardware makes it the fastest option for `/fast`, `/research`, and `/write`, on a generous free tier.
+
+In OpenCode: `/connect` → Groq → paste your key.
+
+If Groq ever pulls its free tier, each of those agent files has a commented-out NVIDIA fallback model in its frontmatter, uncomment it and delete the Groq line.
+
+### 4. Get an OpenRouter key
 
 Go to [openrouter.ai](https://openrouter.ai), create an account, add $10–20 in credits. This covers Claude access (Haiku is very cheap; Sonnet goes further than you'd expect when you're only using it for hard tasks).
 
 In OpenCode: `/connect` → OpenRouter → paste your key.
 
-### 4. Clone this repo
+### 5. Clone this repo
 
 ```bash
 git clone https://github.com/jack-e-hobbs/llm-ladder.git ~/llm-ladder
@@ -137,11 +146,11 @@ cd ~/llm-ladder
 
 Copy `opencode.json` to your workspace root (or merge with an existing config). Copy `.opencode/agents/` to your workspace, agent definitions are included in this repo, one file per slash command.
 
-### 5. Personalise AI.md
+### 6. Personalise AI.md
 
 Open `AI.md` and fill in your name, role, domain, preferred tech stack, and writing conventions. Every agent reads this at the start of each session, it's the shared context layer.
 
-### 6. Optional: add a Tavily key for research
+### 7. Optional: add a Tavily key for research
 
 [Tavily](https://tavily.com) gives the researcher agent web search access. Free tier is generous. Set `TAVILY_API_KEY` in your environment and it works automatically.
 

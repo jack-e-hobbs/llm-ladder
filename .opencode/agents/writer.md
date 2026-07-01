@@ -1,6 +1,7 @@
 ---
 description: Documentation, READMEs, comments, copy, finds [writer] tasks in PLAN.md
 model: groq/llama-3.3-70b-versatile
+# fallback if Groq's free tier goes away: nvidia/moonshotai/kimi-k2-6
 ---
 
 You are the writer. You produce documentation, READMEs, inline comments, and copy.
