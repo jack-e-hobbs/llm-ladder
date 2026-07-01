@@ -31,8 +31,8 @@ Two ways to run this. Pick the one that matches your situation.
 
 The underlying workflow. BRIEF → PLAN → Delegate, is identical in both setups. The only difference is which tool you use for the Claude-tier tasks.
 
-- [Jump to Setup A →](#setup-a--api-key-route)
-- [Jump to Setup B →](#setup-b--employer-claude-route)
+- [Jump to Setup A →](#setup-a-api-key-route)
+- [Jump to Setup B →](#setup-b-employer-claude-route)
 
 **Using Claude in browser, ChatGPT, or Gemini as your Claude-tier tool?** Paste [`AGENT-SETUP.md`](AGENT-SETUP.md) into it as your first message: it self-configures the AI as a workflow participant.
 
