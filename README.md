@@ -277,3 +277,7 @@ Then `/mycommand do the thing` routes to your agent on the model you specified.
 OpenCode is a VS Code extension that gives you a chat interface with full tool access (file read/write, shell, MCP servers) but lets you route different slash commands to different models. That routing layer is the whole trick, it's what makes a `/code` command hit DeepSeek while `/architect` hits Claude Sonnet, without you doing anything differently.
 
 It's also entirely local: your API keys never leave your machine.
+
+---
+
+Built by [Jack Hobbs](https://jackhobbs.dev), digital analytics and martech consultant.
